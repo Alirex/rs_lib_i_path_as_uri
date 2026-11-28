@@ -16,6 +16,17 @@ All notable changes to this project are documented here. The format follows
 - **Breaking:** public functions now return `PathAsUriError` (a thiserror enum) instead of
   `anyhow::Error`, so callers can match on the failure without depending on `anyhow`. Its one variant,
   `NotAbsolute`, carries the path (`PathBuf`); the enum is `#[non_exhaustive]`.
+- Releases are automatic: a version bump that lands on `main` is checked (tests, `cargo semver-checks`, publish dry
+  run), published to crates.io by trusted publishing, tagged, and gets a GitHub release from this changelog. A
+  `vX.Y.Z` tag pushed by hand no longer starts a release.
+
+### Added
+
+- Property tests (proptest): every generated absolute path round-trips through the URI string, the URI is a clean
+  `file://` URI, the three functions agree, and every relative path is an error naming it. Unit tests for reserved
+  characters (`#`, `?`, `%`), non-ASCII names, the root folder, the empty path and, on Windows, UNC and drive-less
+  paths. A doc example on `PathAsUriError`.
+- CI runs clippy on Linux, macOS and Windows, so platform-only code is linted too.
 
 ### Security
 
