@@ -124,7 +124,8 @@ fn windows_unc_path_puts_the_server_in_the_host() {
 #[test]
 fn windows_path_without_drive_is_rejected() {
     // Rooted but not absolute on Windows: it has no drive or UNC prefix.
-    assert!(get_path_as_uri_or_error(Path::new(r"\path\to\file.txt")).is_err());
+    let error = get_path_as_uri_or_error(Path::new(r"\path\to\file.txt")).unwrap_err();
+    assert!(error.to_string().contains(r"\path\to\file.txt"), "{error}");
 }
 
 /// A file or folder name: no separator, never `.` or `..` (those are not stored as path segments).
