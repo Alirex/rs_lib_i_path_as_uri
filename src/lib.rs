@@ -30,6 +30,21 @@ use url::Url;
 pub type PathThatMustBeAbsolute = Path;
 
 /// Errors that can occur when converting a path to a `file://` URI.
+///
+/// The enum is `#[non_exhaustive]`: a `match` needs a wildcard arm.
+///
+/// # Examples
+///
+/// ```rust
+/// use std::path::Path;
+/// use path_as_uri::{PathAsUriError, get_path_as_uri_or_error};
+///
+/// match get_path_as_uri_or_error(Path::new("relative/file.txt")) {
+///     Err(PathAsUriError::NotAbsolute { path }) => assert_eq!(path, Path::new("relative/file.txt")),
+///     Err(other) => panic!("unexpected error: {other}"),
+///     Ok(uri) => panic!("a relative path has no URI, got {uri}"),
+/// }
+/// ```
 #[derive(Debug, Error)]
 #[non_exhaustive]
 pub enum PathAsUriError {
