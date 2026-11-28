@@ -7,7 +7,7 @@ rust-version = "1.85"
 description = "Convert a path to a file:// URI, e.g. a clickable link for the terminal"
 license = "ISC"
 documentation = "https://docs.rs/path_as_uri"
-repository = "https://github.com/Alirex/rs_lib_i_path_as_uri"
+repository = "https://github.com/evocaslab/rs_lib_i_path_as_uri"
 readme = "README.md"
 include = ["/src", "/README.md", "/LICENSE.txt", "/CHANGELOG.md"]
 

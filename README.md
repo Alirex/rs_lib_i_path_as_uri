@@ -1,6 +1,6 @@
 # Path as URI
 
-[![CI](https://github.com/Alirex/rs_lib_i_path_as_uri/actions/workflows/ci.yml/badge.svg)](https://github.com/Alirex/rs_lib_i_path_as_uri/actions/workflows/ci.yml)
+[![CI](https://github.com/evocaslab/rs_lib_i_path_as_uri/actions/workflows/ci.yml/badge.svg)](https://github.com/evocaslab/rs_lib_i_path_as_uri/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/path_as_uri.svg)](https://crates.io/crates/path_as_uri)
 [![docs.rs](https://img.shields.io/docsrs/path_as_uri)](https://docs.rs/path_as_uri)
 [![license: ISC](https://img.shields.io/crates/l/path_as_uri.svg)](LICENSE.txt)
